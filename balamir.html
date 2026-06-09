@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BALAMİR — VTOL Sabit Kanatlı Gözetleme İHA'sı | Burakhan Gültoplar</title>
+<meta name="description" content="BALAMİR: Dikey kalkış-iniş yapabilen sabit kanatlı gözetleme İHA'sı. Teknik özellikler, yenilikçi yönler ve proje detayları.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bp:#0d2a47;
+    --bp-deep:#092038;
+    --ink:#dce9f7;
+    --ink-soft:rgba(220,233,247,.55);
+    --ink-faint:rgba(220,233,247,.16);
+    --grid:rgba(220,233,247,.07);
+    --amber:#ffb454;
+    --cyan:#6fd3e7;
+    --display:"Space Grotesk","Inter",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --body:"Inter",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);background:var(--bp);color:var(--ink);line-height:1.6;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      linear-gradient(rgba(220,233,247,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(220,233,247,.035) 1px, transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  }
+  ::selection{background:var(--amber);color:var(--bp-deep)}
+  .frame{max-width:1080px;margin:0 auto;padding:0 28px}
+
+  header{
+    border-bottom:1px solid var(--ink-faint);position:sticky;top:0;z-index:50;
+    background:rgba(13,42,71,.88);backdrop-filter:blur(10px);
+  }
+  .topbar{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{font-family:var(--mono);font-size:13px;letter-spacing:.08em}
+  .brand b{color:var(--amber)}
+  .back{
+    font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink-soft);
+    letter-spacing:.06em;transition:color .15s;
+  }
+  .back:hover,.back:focus-visible{color:var(--amber)}
+  .back:focus-visible{outline:1px dashed var(--amber);outline-offset:4px}
+
+  .hero{padding:72px 0 56px}
+  .sheet-no{font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--cyan);text-transform:uppercase}
+  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,8vw,84px);line-height:1;margin:14px 0 10px}
+  .hero h1 span{color:var(--amber)}
+  .hero .tagline{font-size:17px;color:var(--ink-soft);max-width:620px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .badge{
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+    border:1px solid var(--ink-faint);padding:5px 12px;color:var(--ink-soft);
+  }
+  .badge.hot{border-color:var(--amber);color:var(--amber)}
+
+  /* Telemetri şeridi */
+  .telemetry{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--ink-faint);margin-top:44px;
+    background:rgba(9,32,56,.5);
+  }
+  .tel{padding:22px 24px;border-right:1px solid var(--ink-faint)}
+  .tel:last-child{border-right:none}
+  .tel .v{font-family:var(--display);font-size:clamp(24px,3.4vw,34px);font-weight:700;color:var(--amber)}
+  .tel .l{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+
+  section{padding:64px 0;border-top:1px solid var(--ink-faint)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:34px}
+  .sec-head .code{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.2em}
+  .sec-head h2{font-family:var(--display);font-size:clamp(22px,3.2vw,32px);font-weight:700}
+  .sec-head .rule{flex:1;height:1px;background:var(--ink-faint);align-self:center}
+
+  .lead{max-width:720px;color:var(--ink-soft);font-size:15.5px;margin-bottom:26px}
+  .problem-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:840px}
+  .problem-list .p-item{
+    border:1px solid var(--ink-faint);border-left:3px solid var(--amber);
+    padding:14px 18px;font-size:14px;color:var(--ink-soft);background:rgba(9,32,56,.4);
+  }
+
+  .innov{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .in-box{
+    border:1px solid var(--ink-faint);padding:20px 22px;background:rgba(9,32,56,.45);
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .in-box:hover{border-color:var(--cyan);transform:translateY(-2px)}
+  .in-box h3{font-family:var(--display);font-size:16px;margin-bottom:6px}
+  .in-box h3::before{content:"■ ";color:var(--amber);font-size:11px;vertical-align:2px}
+  .in-box p{font-size:13.5px;color:var(--ink-soft)}
+
+  table.spec{width:100%;border-collapse:collapse;font-size:14px}
+  .spec th,.spec td{border:1px solid var(--ink-faint);padding:11px 16px;text-align:left}
+  .spec th{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--cyan);background:rgba(9,32,56,.6);font-weight:500;
+  }
+  .spec td:nth-child(even){font-family:var(--mono);font-size:13px;color:var(--amber)}
+  .spec tr:hover td{background:rgba(220,233,247,.04)}
+
+  .adv{display:grid;gap:10px;max-width:760px}
+  .adv .a-item{display:flex;gap:12px;font-size:14.5px;color:var(--ink-soft);align-items:baseline}
+  .adv .a-item::before{content:"✓";font-family:var(--mono);color:var(--amber);flex:0 0 auto}
+
+  .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--ink-faint)}
+  .phase{padding:20px;border-right:1px solid var(--ink-faint);background:rgba(9,32,56,.4)}
+  .phase:last-child{border-right:none}
+  .phase .ph{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--cyan);margin-bottom:8px}
+  .phase h3{font-family:var(--display);font-size:15px;margin-bottom:6px}
+  .phase p{font-size:12.5px;color:var(--ink-soft)}
+
+  .team{display:flex;flex-wrap:wrap;gap:14px}
+  .member{
+    border:1px solid var(--ink-faint);padding:14px 20px;background:rgba(9,32,56,.45);
+    font-family:var(--mono);font-size:13px;
+  }
+  .member small{display:block;font-size:10px;letter-spacing:.14em;color:var(--ink-soft);margin-top:3px}
+  .member.lead-m{border-color:var(--amber)}
+  .member.lead-m small{color:var(--amber)}
+
+  .cta{
+    border:1px solid var(--amber);padding:36px;text-align:center;margin:64px 0;
+    background:linear-gradient(160deg, rgba(255,180,84,.06), transparent);
+  }
+  .cta h2{font-family:var(--display);font-size:clamp(22px,3.4vw,30px);margin-bottom:8px}
+  .cta p{color:var(--ink-soft);margin-bottom:22px;font-size:14.5px}
+  .btn{
+    font-family:var(--mono);font-size:13px;text-decoration:none;letter-spacing:.04em;
+    padding:11px 22px;border:1px solid var(--amber);background:var(--amber);color:var(--bp-deep);
+    transition:all .15s ease;display:inline-block;
+  }
+  .btn:hover,.btn:focus-visible{background:transparent;color:var(--amber)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink);margin-left:10px}
+  .btn.ghost:hover{border-color:var(--amber);color:var(--amber)}
+
+  footer{border-top:1px solid var(--ink-faint)}
+  .titleblock{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em}
+  .tb-cell{border-right:1px solid var(--ink-faint);padding:14px 16px;color:var(--ink-soft)}
+  .tb-cell:last-child{border-right:none}
+  .tb-cell b{display:block;color:var(--ink);font-weight:500;margin-top:3px}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  @media (max-width:860px){
+    .telemetry{grid-template-columns:repeat(2,1fr)}
+    .tel:nth-child(2){border-right:none}
+    .tel:nth-child(1),.tel:nth-child(2){border-bottom:1px solid var(--ink-faint)}
+    .innov,.problem-list{grid-template-columns:1fr}
+    .phases{grid-template-columns:1fr}
+    .phase{border-right:none;border-bottom:1px solid var(--ink-faint)}
+    .phase:last-child{border-bottom:none}
+    .titleblock{grid-template-columns:repeat(2,1fr)}
+    .tb-cell:nth-child(2){border-right:none}
+    .spec{font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="frame topbar">
+    <div class="brand"><b>BG</b> · GÜLTOPLAR / BALAMİR</div>
+    <a class="back" href="index.html">← PORTFÖYE DÖN</a>
+  </div>
+</header>
+
+<main class="frame">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="sheet-no">PAFTA PRJ-01 · OTONOM SİSTEMLER VE YENİLİKÇİ TEKNOLOJİLER YARIŞMASI</div>
+    <h1>BALAMİR<span>.</span></h1>
+    <p class="tagline">
+      Dikey kalkış-iniş yapabilen sabit kanatlı gözetleme İHA'sı.
+      Pist gerektirmeden herhangi bir 2 m² zeminden kalkar,
+      sabit kanada geçerek geniş alanları uzun süre tarar.
+    </p>
+    <div class="badges">
+      <span class="badge hot">VTOL SABİT KANAT</span>
+      <span class="badge">ARDUPILOT QUADPLANE</span>
+      <span class="badge">TAM OTONOM</span>
+      <span class="badge">3D BASKI ÜRETİM</span>
+      <span class="badge">AÇIK KAYNAK</span>
+    </div>
+
+    <div class="telemetry reveal">
+      <div class="tel"><div class="v">1.9 m</div><div class="l">Kanat Açıklığı</div></div>
+      <div class="tel"><div class="v">3.5 kg</div><div class="l">MTOW</div></div>
+      <div class="tel"><div class="v">90 dk</div><div class="l">Uçuş Süresi</div></div>
+      <div class="tel"><div class="v">18–22 m/s</div><div class="l">Cruise Hızı</div></div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="code">01</span><h2>Çözdüğü Problem</h2><span class="rule"></span>
+    </div>
+    <p class="lead reveal">
+      Geleneksel gözetleme operasyonları ya pist altyapısı gerektiren sabit kanatlı uçaklarla
+      ya da kısa menzilli multikopterlerle yürütülüyor. BALAMİR, bu iki sınıf arasındaki boşluğu
+      dolduruyor: <b style="color:var(--ink)">geniş alan tarama + uzun süre + pist-bağımsız operasyon</b> üçlüsünü
+      aynı platformda birleştiriyor.
+    </p>
+    <div class="problem-list">
+      <div class="p-item reveal">Geniş alanların kısa sürede taranamaması</div>
+      <div class="p-item reveal">Pist veya rampa altyapısı bağımlılığı</div>
+      <div class="p-item reveal">Multikopterlerin düşük menzili ve kısıtlı uçuş süresi</div>
+      <div class="p-item reveal">Tehlikeli ve ulaşımı zor bölgeler için platform eksikliği</div>
+    </div>
+  </section>
+
+  <!-- YENİLİKÇİ YÖNLER -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="code">02</span><h2>Teknolojik & Yenilikçi Yönler</h2><span class="rule"></span>
+    </div>
+    <div class="innov">
+      <div class="in-box reveal"><h3>Pist Bağımsız VTOL</h3><p>Dikey kalkar, sabit kanada geçer — herhangi bir 2 m² zeminden operasyon yapabilir.</p></div>
+      <div class="in-box reveal"><h3>Fixed-Mount Motor Mimarisi</h3><p>Tilt mekanizması yok, hareketli parça yok — saha koşullarında maksimum güvenilirlik.</p></div>
+      <div class="in-box reveal"><h3>Hibrit Verimlilik</h3><p>VTOL kalkış + sabit kanat seyrüsefer kombinasyonu ile 90 dakikaya varan uçuş süresi.</p></div>
+      <div class="in-box reveal"><h3>Tam Otonom Uçuş</h3><p>ArduPilot Quadplane modu; waypoint navigasyonu, otomatik geçiş ve failsafe — açık kaynak ekosistemi.</p></div>
+      <div class="in-box reveal"><h3>Modüler Payload Mimarisi</h3><p>GPS + kamera bugün; termal, LiDAR veya küçük yük yarın — platform değişmez, görev değişir.</p></div>
+      <div class="in-box reveal"><h3>3D Baskı Üretim</h3><p>Kalıp yok, fabrika yok — hasar gören parça saatler içinde yenilenir, iterasyon maliyeti minimumda.</p></div>
+      <div class="in-box reveal"><h3>Düşük Akustik İz</h3><p>Cruise fazında motorlar minimum güçte — geleneksel multikopterlere göre çok düşük ses seviyesi.</p></div>
+      <div class="in-box reveal"><h3>Yerli ve Açık Kaynak</h3><p>Yazılım tamamen açık kaynak, donanım yerli — bakım için dış bağımlılık sıfır.</p></div>
+    </div>
+  </section>
+
+  <!-- TEKNİK ÖZELLİKLER -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="code">03</span><h2>Teknik Özellikler</h2><span class="rule"></span>
+    </div>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="spec">
+        <tr><th>Parametre</th><th>Değer</th><th>Parametre</th><th>Değer</th></tr>
+        <tr><td>Platform Tipi</td><td>VTOL Sabit Kanat</td><td>Uçuş Kontrol</td><td>ArduPilot Quadplane</td></tr>
+        <tr><td>Kanat Açıklığı</td><td>1.9 m</td><td>Batarya</td><td>6S LiPo 5000 mAh+</td></tr>
+        <tr><td>MTOW</td><td>3.5 kg</td><td>Payload</td><td>GPS + Kamera</td></tr>
+        <tr><td>Stall Hızı</td><td>~9.7 m/s</td><td>Motor Sayısı</td><td>4x Sabit Montajlı VTOL</td></tr>
+        <tr><td>Hedef Cruise Hızı</td><td>18–22 m/s</td><td>Malzeme</td><td>3D Baskı + CF Takviye</td></tr>
+        <tr><td>Uçuş Süresi</td><td>~80–90 dk</td><td>Telemetri</td><td>915 MHz · ~1–3 km</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- REKABET AVANTAJI -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="code">04</span><h2>Rekabet Avantajı</h2><span class="rule"></span>
+    </div>
+    <div class="adv">
+      <div class="a-item reveal">Bu sınıfta pist gerektirmeyen VTOL sabit kanatlı platform</div>
+      <div class="a-item reveal">Tilt-rotor karşısında mekanik sadelik: hareketli parça yok = arızasızlık</div>
+      <div class="a-item reveal">Açık kaynak yazılım: sürekli geliştirilebilir, kapalı kutu değil</div>
+      <div class="a-item reveal">Tamamen yerli üretim ve bakım imkânı</div>
+      <div class="a-item reveal">Düşük maliyet: benzer kapasiteli ticari platformların çok altında</div>
+      <div class="a-item reveal">Modüler payload: tek platform, çok sayıda görev profili</div>
+      <div class="a-item reveal">Kamu ve özel sektör projelerine uyarlanabilir mimari</div>
+    </div>
+  </section>
+
+  <!-- PROJE FAZLARI -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="code">05</span><h2>Proje Fazları (24 Ay)</h2><span class="rule"></span>
+    </div>
+    <div class="phases reveal">
+      <div class="phase">
+        <div class="ph">FAZ 1 · AY 1–6</div>
+        <h3>Tasarım</h3>
+        <p>Teknik gereksinimler, kavramsal tasarım, malzeme seçimi ve detaylı CAD tasarım (SolidWorks).</p>
+      </div>
+      <div class="phase">
+        <div class="ph">FAZ 2 · AY 5–10</div>
+        <h3>Üretim & Entegrasyon</h3>
+        <p>3D baskı prototip üretimi, aviyonik entegrasyon, zemin ve motor testleri.</p>
+      </div>
+      <div class="phase">
+        <div class="ph">FAZ 3 · AY 9–14</div>
+        <h3>Uçuş Testleri</h3>
+        <p>VTOL hover testleri, geçiş ve seyrüsefer testleri, optimizasyon ve PID ayarı.</p>
+      </div>
+      <div class="phase">
+        <div class="ph">FAZ 4 · AY 13–24</div>
+        <h3>Olgunlaştırma</h3>
+        <p>Belgeleme, sertifikasyon, pazar girişimi, geri bildirim ve ürün v2 geliştirme.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEDEF KULLANIM -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="code">06</span><h2>Hedef Kullanım Alanları</h2><span class="rule"></span>
+    </div>
+    <div class="problem-list" style="max-width:none;grid-template-columns:repeat(2,1fr)">
+      <div class="p-item reveal"><b style="color:var(--ink)">Afet yönetimi</b> — afet bölgesi gözetleme ve hasar tespiti (AFAD)</div>
+      <div class="p-item reveal"><b style="color:var(--ink)">Güvenlik</b> — sınır ve arazi devriyesi (Jandarma/JAK)</div>
+      <div class="p-item reveal"><b style="color:var(--ink)">Tarım</b> — geniş tarım alanlarının izlenmesi</div>
+      <div class="p-item reveal"><b style="color:var(--ink)">Kent & altyapı</b> — kent güvenliği ve kritik altyapı koruma</div>
+    </div>
+  </section>
+
+  <!-- TAKIM -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="code">07</span><h2>BALAMİR Takımı</h2><span class="rule"></span>
+    </div>
+    <div class="team">
+      <div class="member lead-m reveal">Burakhan GÜLTOPLAR<small>TAKIM LİDERİ · YAZILIM & DONANIM ENTEGRASYONU</small></div>
+      <div class="member reveal">Yusuf Talha TOK<small>TAKIM ÜYESİ</small></div>
+      <div class="member reveal">Mehmet ARAZ<small>TAKIM ÜYESİ</small></div>
+      <div class="member reveal">Enes ACAR<small>TAKIM ÜYESİ</small></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta reveal">
+    <h2>Proje hakkında daha fazlası</h2>
+    <p>Detaylı tasarım raporu, test verileri veya iş birliği için iletişime geç.</p>
+    <a class="btn" href="mailto:burakhangultoplar@gmail.com">İLETİŞİME GEÇ</a>
+    <a class="btn ghost" href="burakhan_portfoy_blueprint.html">← PORTFÖYE DÖN</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="frame titleblock">
+    <div class="tb-cell">PROJE<b>BALAMİR İHA</b></div>
+    <div class="tb-cell">KURUM<b>Manisa Celal Bayar Üniversitesi</b></div>
+    <div class="tb-cell">KULÜP<b>BALAMİR Takımı</b></div>
+    <div class="tb-cell">TARİH<b>Mayıs 2026</b></div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    for(const e of entries){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    }
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
